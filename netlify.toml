@@ -14,7 +14,3 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
 
-[[headers]]
-  for = "/contact-config.json"
-  [headers.values]
-    Cache-Control = "no-store"

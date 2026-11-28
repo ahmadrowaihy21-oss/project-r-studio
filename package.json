@@ -5,8 +5,5 @@
   "scripts": {
     "test": "node --test tests/service-request.test.mjs",
     "build": "node --check public/contact.js && node --check netlify/functions/service-request.mjs && node --check netlify/functions/contact-config.mjs"
-  },
-  "devDependencies": {
-    "netlify-cli": "^27.20.1"
   }
 }
