@@ -1,0 +1,9 @@
+{
+  "name": "project-r-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/service-request.test.mjs",
+    "build": "node --check public/contact.js && node --check netlify/functions/service-request.mjs && node --check netlify/functions/contact-config.mjs"
+  }
+}
