@@ -1,7 +1,7 @@
 import { hubServices } from '../../public/hub-services.js';
 
 const ADMIN_EMAIL = 'ahmad.rowaihy@gmail.com';
-const FROM_EMAIL = 'PROJECT R STUDIO <studio@sportixpartners.com>';
+const FROM_EMAIL = 'PROJECT R STUDIO <projectr@sportixpartners.com>';
 const MAX_BYTES = 16_384;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const email = /^[^\s@<>\r\n]+@[^\s@<>\r\n]+\.[^\s@<>\r\n]+$/;
