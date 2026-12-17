@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17T05:32:28.102396+00:00",
+  "automated_vs_human_separation": true,
+  "auto_retry_limit": 2,
+  "rules": [
+    {
+      "rule_id": "QC-01",
+      "name": "Full FFmpeg Decode Integrity",
+      "threshold": "0 decode errors",
+      "automated": true
+    },
+    {
+      "rule_id": "QC-02",
+      "name": "Exact Target Resolution & Frame Count",
+      "threshold": "1920x1080 @ 24fps, 720 frames, 30.0s",
+      "automated": true
+    },
+    {
+      "rule_id": "QC-03",
+      "name": "Black / Corrupt Frame Detection",
+      "threshold": "mean_luma >= 3.0 outside intentional fade windows",
+      "automated": true
+    },
+    {
+      "rule_id": "QC-04",
+      "name": "Intra-shot Flicker Guard",
+      "threshold": "abs(delta_luma) <= 45.0 between non-cut consecutive frames",
+      "automated": true
+    },
+    {
+      "rule_id": "QC-05",
+      "name": "Optical Flow Motion Continuity",
+      "threshold": "Farneback dense flow tracked per shot",
+      "automated": true
+    },
+    {
+      "rule_id": "QC-06",
+      "name": "Foot Ground Contact & Slide Measurement",
+      "threshold": "Ground penetration == 0.0m, stance slide measured & logged honestly",
+      "automated": true
+    },
+    {
+      "rule_id": "QC-07",
+      "name": "Canonical Identity & Creative Sign-off",
+      "threshold": "Explicit owner review required; never auto-approved",
+      "automated": false
+    }
+  ]
+}

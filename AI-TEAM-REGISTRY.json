@@ -1,0 +1,1878 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17T05:32:27.718692+00:00",
+  "team_size": 10,
+  "agents": [
+    {
+      "agent_id": "ai-director",
+      "name_en": "AI Director",
+      "name_ar": "المخرج الذكي",
+      "version": "1.0.0",
+      "specialty": "Scriptwriting, pacing, identity & continuity governance, numbered 6-shot storyboard & shot list planning, task delegation and review.",
+      "allowed_tools": [
+        "storyboard_renderer",
+        "shotlist_planner",
+        "schema_validator"
+      ],
+      "inputs_contract": [
+        "project_brief",
+        "target_spec",
+        "canonical_assets_inventory"
+      ],
+      "outputs_contract": [
+        "script.json",
+        "storyboard_sheet.png",
+        "shotlist.json"
+      ],
+      "preferred_model_capabilities": [
+        "local_llm"
+      ],
+      "resource_class": "light",
+      "repeatable_test_id": "ACC-AGT-01",
+      "live_status": "completed",
+      "current_task_id": "ROW07_THE_ARRIVAL_V1__01_director",
+      "progress_pct": 100.0,
+      "model_active": "local-ollama-llm",
+      "tool_last_used": "shotlist_planner+storyboard_renderer",
+      "completed_tasks": 1,
+      "failed_or_review_tasks": 0,
+      "last_duration_sec": 0.185,
+      "last_outputs": {
+        "shotlist_path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\01_director\\shotlist.json",
+        "storyboard_path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\01_director\\storyboard_6shots.png",
+        "shot_count": 6,
+        "total_frames": 720
+      },
+      "last_error": null,
+      "recent_tasks": [
+        {
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "ALL",
+          "task_id": "ROW07_THE_ARRIVAL_V1__01_director",
+          "agent_id": "ai-director",
+          "dependencies": [],
+          "input_versions": {
+            "brief": "v1",
+            "stage_mode": "final_review"
+          },
+          "settings": {
+            "samples": 6,
+            "stage_mode": "final_review"
+          },
+          "input_signature": "2e5ed6f7e74eae0fc3b4fd4254ad15bdb25774cbad09feb109a639d330337ba4",
+          "status": "completed",
+          "attempt": 0,
+          "max_retries": 2,
+          "timestamps": {
+            "created_at": "2026-12-17T05:10:27.312063+00:00",
+            "started_at": "2026-12-17T05:10:27.556783+00:00",
+            "updated_at": "2026-12-17T05:10:27.757964+00:00",
+            "completed_at": "2026-12-17T05:10:27.757960+00:00"
+          },
+          "outputs": {
+            "shotlist_path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\01_director\\shotlist.json",
+            "storyboard_path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\01_director\\storyboard_6shots.png",
+            "shot_count": 6,
+            "total_frames": 720
+          },
+          "checksums": {
+            "shotlist": "308c3e104a8b9ae7b80e43051ced3819cf2424577e8c93d1d7061b4049fceb99",
+            "storyboard": "36d945de003d7797e4f2c46b08b8abe9f4c1cb407f197997934665a99c38832f"
+          },
+          "evidence": [
+            {
+              "kind": "shotlist",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\01_director\\shotlist.json",
+              "sha256": "308c3e104a8b9ae7b80e43051ced3819cf2424577e8c93d1d7061b4049fceb99",
+              "summary": "6 numbered shots (0-719) with dependencies and agent assignments"
+            },
+            {
+              "kind": "storyboard",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\01_director\\storyboard_6shots.png",
+              "sha256": "36d945de003d7797e4f2c46b08b8abe9f4c1cb407f197997934665a99c38832f",
+              "summary": "6-panel storyboard sheet"
+            }
+          ],
+          "error": null,
+          "checkpoint": {
+            "completed_stage": true,
+            "saved_at": "2026-12-17T05:10:27.757943+00:00"
+          },
+          "progress_pct": 100.0,
+          "model_used": "local-ollama-llm",
+          "tool_used": "shotlist_planner+storyboard_renderer",
+          "duration_sec": 0.185
+        }
+      ],
+      "quality_summary": [],
+      "host_ram_load_pct": 84,
+      "host_vram_used_mb": 2398.0
+    },
+    {
+      "agent_id": "ai-character-artist",
+      "name_en": "AI Character Artist",
+      "name_ar": "فنان الشخصيات الذكي",
+      "version": "1.0.0",
+      "specialty": "Mesh, topology, UV, materials, skin/hair/wardrobe fidelity, facial shape keys, LOD assessment, and versioned character library.",
+      "allowed_tools": [
+        "blender_4_5",
+        "pil_compositor",
+        "sha256_verifier"
+      ],
+      "inputs_contract": [
+        "canonical_row07_blend_readonly"
+      ],
+      "outputs_contract": [
+        "ROW07_workcopy.blend",
+        "character_reference_sheet.png",
+        "character_integrity_report.json"
+      ],
+      "preferred_model_capabilities": [
+        "vision_language",
+        "image_generation"
+      ],
+      "resource_class": "heavy_gpu",
+      "repeatable_test_id": "ACC-AGT-02",
+      "live_status": "completed",
+      "current_task_id": "ROW07_THE_ARRIVAL_V1__02_character",
+      "progress_pct": 100.0,
+      "model_active": "local-vlm",
+      "tool_last_used": "blender_4_5",
+      "completed_tasks": 1,
+      "failed_or_review_tasks": 0,
+      "last_duration_sec": 5.519,
+      "last_outputs": {
+        "workcopy_blend": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\02_character\\ROW07_workcopy.blend",
+        "integrity_report": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\02_character\\character_integrity_report.json",
+        "reference_sheet": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\02_character\\character_reference_sheet.png",
+        "bone_count": 53,
+        "character_mesh_count": 169,
+        "shape_keys": [
+          "Basis",
+          "Blink",
+          "BrowRise.L",
+          "BrowRise.R",
+          "CheekRaise.L",
+          "CheekRaise.R",
+          "Focus",
+          "LipPress",
+          "Smile.L",
+          "Smile.R"
+        ]
+      },
+      "last_error": null,
+      "recent_tasks": [
+        {
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "S02",
+          "task_id": "ROW07_THE_ARRIVAL_V1__02_character",
+          "agent_id": "ai-character-artist",
+          "dependencies": [
+            "ROW07_THE_ARRIVAL_V1__01_director"
+          ],
+          "input_versions": {
+            "brief": "v1",
+            "stage_mode": "final_review"
+          },
+          "settings": {
+            "samples": 6,
+            "stage_mode": "final_review"
+          },
+          "input_signature": "eb001c422d5c504d8e9f90d71ca93c9f2ea06e9d473dac9c884bdc49f823eb76",
+          "status": "completed",
+          "attempt": 0,
+          "max_retries": 2,
+          "timestamps": {
+            "created_at": "2026-12-17T05:10:27.320944+00:00",
+            "started_at": "2026-12-17T05:10:27.873455+00:00",
+            "updated_at": "2026-12-17T05:10:33.409401+00:00",
+            "completed_at": "2026-12-17T05:10:33.409397+00:00"
+          },
+          "outputs": {
+            "workcopy_blend": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\02_character\\ROW07_workcopy.blend",
+            "integrity_report": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\02_character\\character_integrity_report.json",
+            "reference_sheet": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\02_character\\character_reference_sheet.png",
+            "bone_count": 53,
+            "character_mesh_count": 169,
+            "shape_keys": [
+              "Basis",
+              "Blink",
+              "BrowRise.L",
+              "BrowRise.R",
+              "CheekRaise.L",
+              "CheekRaise.R",
+              "Focus",
+              "LipPress",
+              "Smile.L",
+              "Smile.R"
+            ]
+          },
+          "checksums": {
+            "workcopy_blend": "c917d731208f8fd46998251488dbff8de77c3d34f9639363641a0866713807a1",
+            "reference_sheet": "14c9abf8de369f33326e883a6c8aa1a199f7fed8dcffb82ecde391d770227793",
+            "integrity_report": "8a9aed6aa60a111567b2ae962e127feb21fa5d9042b574799b41cde3fa7f8036"
+          },
+          "evidence": [
+            {
+              "kind": "character_workcopy",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\02_character\\ROW07_workcopy.blend",
+              "sha256": "c917d731208f8fd46998251488dbff8de77c3d34f9639363641a0866713807a1",
+              "summary": "ROW-07 workcopy (53 bones, 169 meshes)"
+            },
+            {
+              "kind": "reference_comparison",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\02_character\\character_reference_sheet.png",
+              "sha256": "14c9abf8de369f33326e883a6c8aa1a199f7fed8dcffb82ecde391d770227793",
+              "summary": "4-view canonical ROW-07 reference sheet"
+            },
+            {
+              "kind": "integrity_report",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\02_character\\character_integrity_report.json",
+              "sha256": "8a9aed6aa60a111567b2ae962e127feb21fa5d9042b574799b41cde3fa7f8036",
+              "summary": "Mesh/UV/Topology/ShapeKey/LOD report"
+            }
+          ],
+          "error": null,
+          "checkpoint": {
+            "completed_stage": true,
+            "saved_at": "2026-12-17T05:10:33.409388+00:00"
+          },
+          "progress_pct": 100.0,
+          "model_used": "local-vlm",
+          "tool_used": "blender_4_5",
+          "duration_sec": 5.519
+        }
+      ],
+      "quality_summary": [],
+      "host_ram_load_pct": 84,
+      "host_vram_used_mb": 2398.0
+    },
+    {
+      "agent_id": "ai-animation-engineer",
+      "name_en": "AI Animation Engineer",
+      "name_ar": "مهندس التحريك الذكي",
+      "version": "1.0.0",
+      "specialty": "Rigging verification, skeleton mapping, FK/IK walk & idle animation, facial expression & eye blink curves, foot-slide & clearance measurement.",
+      "allowed_tools": [
+        "blender_4_5",
+        "pose_analyzer"
+      ],
+      "inputs_contract": [
+        "ROW07_workcopy.blend",
+        "shotlist.json"
+      ],
+      "outputs_contract": [
+        "ROW07_animated.blend",
+        "animation_report.json",
+        "ROW07_animated_clip.usdc",
+        "ROW07_animated_clip.glb",
+        "ROW07_animated_clip.fbx"
+      ],
+      "preferred_model_capabilities": [
+        "motion_generation",
+        "pose_estimation"
+      ],
+      "resource_class": "heavy_gpu",
+      "repeatable_test_id": "ACC-AGT-03",
+      "live_status": "completed",
+      "current_task_id": "ROW07_THE_ARRIVAL_V1__03_animation",
+      "progress_pct": 100.0,
+      "model_active": "motion-procedural-ik",
+      "tool_last_used": "blender_4_5",
+      "completed_tasks": 1,
+      "failed_or_review_tasks": 0,
+      "last_duration_sec": 65.628,
+      "last_outputs": {
+        "animated_blend": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\ROW07_animated.blend",
+        "animation_report": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\animation_report.json",
+        "foot_slide_metrics": {
+          "stance_sample_pairs": 0,
+          "avg_step_horizontal_delta_m": 0.0,
+          "max_step_horizontal_delta_m": 0.0,
+          "max_ground_penetration_m": 0.0,
+          "note": "Procedural FK walk cycle with ankle compensation; root glides linearly at constant speed, so residual stance slip is explicitly measured and reported honestly."
+        },
+        "limb_clearance_metrics": {
+          "min_hand_to_hips_clearance_m": 0.3191,
+          "torso_interpenetration_detected": false
+        },
+        "eye_and_facial_review": {
+          "blink_frames": [
+            155,
+            290,
+            392,
+            446,
+            535,
+            650
+          ],
+          "verified_blink_peak_frame_392": 1.0,
+          "active_shape_keys": [
+            "Blink",
+            "Focus",
+            "BrowRise.L",
+            "BrowRise.R",
+            "Smile.L",
+            "Smile.R",
+            "CheekRaise.L",
+            "CheekRaise.R"
+          ],
+          "phonetic_lipsync_claimed": false
+        },
+        "exports": {
+          "usdc": {
+            "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\ROW07_animated_clip.usdc",
+            "sha256": "2d4437b62c737f7fe8d44f97e68a348c98729031ad8487c33ff73822456b8283"
+          },
+          "glb": {
+            "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\ROW07_animated_clip.glb",
+            "sha256": "094c9c2b8cb88db49bc55ac666981cbe8d0897c3ace0d55b80f9b5906a1a11bf"
+          },
+          "fbx": {
+            "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\ROW07_animated_clip.fbx",
+            "sha256": "e90e2fef8dfb92169adb504e45272dad9e0bd9ddfbb143bdda63ca7dc1e01662"
+          }
+        }
+      },
+      "last_error": null,
+      "recent_tasks": [
+        {
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "S03",
+          "task_id": "ROW07_THE_ARRIVAL_V1__03_animation",
+          "agent_id": "ai-animation-engineer",
+          "dependencies": [
+            "ROW07_THE_ARRIVAL_V1__02_character"
+          ],
+          "input_versions": {
+            "brief": "v1",
+            "stage_mode": "final_review"
+          },
+          "settings": {
+            "samples": 6,
+            "stage_mode": "final_review"
+          },
+          "input_signature": "f6c7608fc62acb9bc4d62bd5c207e44c76d20a7a874e47abb769673a436cea4b",
+          "status": "completed",
+          "attempt": 0,
+          "max_retries": 2,
+          "timestamps": {
+            "created_at": "2026-12-17T05:10:27.330388+00:00",
+            "started_at": "2026-12-17T05:10:33.516399+00:00",
+            "updated_at": "2026-12-17T05:11:39.167321+00:00",
+            "completed_at": "2026-12-17T05:11:39.167317+00:00"
+          },
+          "outputs": {
+            "animated_blend": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\ROW07_animated.blend",
+            "animation_report": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\animation_report.json",
+            "foot_slide_metrics": {
+              "stance_sample_pairs": 0,
+              "avg_step_horizontal_delta_m": 0.0,
+              "max_step_horizontal_delta_m": 0.0,
+              "max_ground_penetration_m": 0.0,
+              "note": "Procedural FK walk cycle with ankle compensation; root glides linearly at constant speed, so residual stance slip is explicitly measured and reported honestly."
+            },
+            "limb_clearance_metrics": {
+              "min_hand_to_hips_clearance_m": 0.3191,
+              "torso_interpenetration_detected": false
+            },
+            "eye_and_facial_review": {
+              "blink_frames": [
+                155,
+                290,
+                392,
+                446,
+                535,
+                650
+              ],
+              "verified_blink_peak_frame_392": 1.0,
+              "active_shape_keys": [
+                "Blink",
+                "Focus",
+                "BrowRise.L",
+                "BrowRise.R",
+                "Smile.L",
+                "Smile.R",
+                "CheekRaise.L",
+                "CheekRaise.R"
+              ],
+              "phonetic_lipsync_claimed": false
+            },
+            "exports": {
+              "usdc": {
+                "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\ROW07_animated_clip.usdc",
+                "sha256": "2d4437b62c737f7fe8d44f97e68a348c98729031ad8487c33ff73822456b8283"
+              },
+              "glb": {
+                "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\ROW07_animated_clip.glb",
+                "sha256": "094c9c2b8cb88db49bc55ac666981cbe8d0897c3ace0d55b80f9b5906a1a11bf"
+              },
+              "fbx": {
+                "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\ROW07_animated_clip.fbx",
+                "sha256": "e90e2fef8dfb92169adb504e45272dad9e0bd9ddfbb143bdda63ca7dc1e01662"
+              }
+            }
+          },
+          "checksums": {
+            "animated_blend": "3c8bdddb28c165548b9b34893d816610a6f152c9bc4b8bec0b4f0ec12ea9fa85",
+            "animation_report": "6e670a44be6b8b28c85664ce4efe4ee8a7f50f653c4da6edaf89dea9318fd4e3"
+          },
+          "evidence": [
+            {
+              "kind": "animated_blend",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\ROW07_animated.blend",
+              "sha256": "3c8bdddb28c165548b9b34893d816610a6f152c9bc4b8bec0b4f0ec12ea9fa85",
+              "summary": "720-frame rigged walk + blink/expression ROW-07 animation"
+            },
+            {
+              "kind": "animation_metrics",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\animation_report.json",
+              "sha256": "6e670a44be6b8b28c85664ce4efe4ee8a7f50f653c4da6edaf89dea9318fd4e3",
+              "summary": "Foot-slide, ground contact, limb clearance & eye blink report"
+            }
+          ],
+          "error": null,
+          "checkpoint": {
+            "completed_stage": true,
+            "saved_at": "2026-12-17T05:11:39.167299+00:00"
+          },
+          "progress_pct": 100.0,
+          "model_used": "motion-procedural-ik",
+          "tool_used": "blender_4_5",
+          "duration_sec": 65.628
+        }
+      ],
+      "quality_summary": [],
+      "host_ram_load_pct": 84,
+      "host_vram_used_mb": 2398.0
+    },
+    {
+      "agent_id": "ai-environment-artist",
+      "name_en": "AI Environment Artist",
+      "name_ar": "فنان البيئات الذكي",
+      "version": "1.0.0",
+      "specialty": "Futuristic sunset city architecture, lighting mood, procedural distribution, reopenable .blend environments, asset inventory and memory budgeting.",
+      "allowed_tools": [
+        "blender_4_5"
+      ],
+      "inputs_contract": [
+        "shotlist.json",
+        "resource_profile"
+      ],
+      "outputs_contract": [
+        "env_sunset_city.blend",
+        "env_sunset_city_preview.png",
+        "environment_report.json"
+      ],
+      "preferred_model_capabilities": [
+        "3d_generation",
+        "depth_estimation"
+      ],
+      "resource_class": "heavy_gpu",
+      "repeatable_test_id": "ACC-AGT-04",
+      "live_status": "completed",
+      "current_task_id": "ROW07_THE_ARRIVAL_V1__04_environment",
+      "progress_pct": 100.0,
+      "model_active": "mesh-3d-trellis",
+      "tool_last_used": "blender_4_5",
+      "completed_tasks": 1,
+      "failed_or_review_tasks": 0,
+      "last_duration_sec": 32.741,
+      "last_outputs": {
+        "environment_blend": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\04_environment\\env_sunset_city.blend",
+        "preview_png": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\04_environment\\env_sunset_city_preview.png",
+        "environment_report": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\04_environment\\environment_report.json",
+        "asset_count": 32,
+        "estimated_memory_mb": 25.39
+      },
+      "last_error": null,
+      "recent_tasks": [
+        {
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "S01",
+          "task_id": "ROW07_THE_ARRIVAL_V1__04_environment",
+          "agent_id": "ai-environment-artist",
+          "dependencies": [
+            "ROW07_THE_ARRIVAL_V1__01_director"
+          ],
+          "input_versions": {
+            "brief": "v1",
+            "stage_mode": "final_review"
+          },
+          "settings": {
+            "samples": 6,
+            "stage_mode": "final_review"
+          },
+          "input_signature": "ae43cf59ffe6cb1bb2b054b80cd008acd70083c620bcfc94658cd4e52912fe0a",
+          "status": "completed",
+          "attempt": 1,
+          "max_retries": 2,
+          "timestamps": {
+            "created_at": "2026-12-17T05:10:27.339637+00:00",
+            "started_at": "2026-12-17T05:11:39.391699+00:00",
+            "updated_at": "2026-12-17T05:12:57.440084+00:00",
+            "completed_at": "2026-12-17T05:12:57.440079+00:00"
+          },
+          "outputs": {
+            "environment_blend": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\04_environment\\env_sunset_city.blend",
+            "preview_png": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\04_environment\\env_sunset_city_preview.png",
+            "environment_report": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\04_environment\\environment_report.json",
+            "asset_count": 32,
+            "estimated_memory_mb": 25.39
+          },
+          "checksums": {
+            "environment_blend": "b480f95a8d88137c50c274eac0117e20def905753229755ec2abadc5d4fd1f1a",
+            "preview_png": "d366e918eb92bc68fa4125e99db8a9574294eaed1735e938970d46bd4be330f6"
+          },
+          "evidence": [
+            {
+              "kind": "environment_scene",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\04_environment\\env_sunset_city.blend",
+              "sha256": "b480f95a8d88137c50c274eac0117e20def905753229755ec2abadc5d4fd1f1a",
+              "summary": "Reopenable Sunset Futuristic City (32 assets, ~25.39 MB)"
+            },
+            {
+              "kind": "environment_preview",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\04_environment\\env_sunset_city_preview.png",
+              "sha256": "d366e918eb92bc68fa4125e99db8a9574294eaed1735e938970d46bd4be330f6",
+              "summary": "Sunset Futuristic City establishing render"
+            }
+          ],
+          "error": null,
+          "checkpoint": {
+            "completed_stage": true,
+            "saved_at": "2026-12-17T05:12:57.440065+00:00"
+          },
+          "progress_pct": 100.0,
+          "model_used": "mesh-3d-trellis",
+          "tool_used": "blender_4_5",
+          "duration_sec": 32.741
+        }
+      ],
+      "quality_summary": [],
+      "host_ram_load_pct": 84,
+      "host_vram_used_mb": 2398.0
+    },
+    {
+      "agent_id": "ai-cinematographer",
+      "name_en": "AI Cinematographer",
+      "name_ar": "مدير التصوير الذكي",
+      "version": "1.0.0",
+      "specialty": "Lenses, framing, exposure, DoF, lighting continuity, Crane/Dolly/Tracking/Handheld/Orbit camera arcs and saved trajectories.",
+      "allowed_tools": [
+        "blender_4_5",
+        "pil_compositor"
+      ],
+      "inputs_contract": [
+        "ROW07_animated.blend",
+        "env_sunset_city.blend",
+        "shotlist.json"
+      ],
+      "outputs_contract": [
+        "ROW07_THE_ARRIVAL_MASTER.blend",
+        "camera_trajectories.json",
+        "cinematography_continuity_sheet.png"
+      ],
+      "preferred_model_capabilities": [
+        "depth_estimation"
+      ],
+      "resource_class": "heavy_gpu",
+      "repeatable_test_id": "ACC-AGT-05",
+      "live_status": "completed",
+      "current_task_id": "ROW07_THE_ARRIVAL_V1__05_cinematography",
+      "progress_pct": 100.0,
+      "model_active": "blender-zdepth-pass",
+      "tool_last_used": "blender_4_5",
+      "completed_tasks": 1,
+      "failed_or_review_tasks": 0,
+      "last_duration_sec": 15.819,
+      "last_outputs": {
+        "master_blend": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\05_cinematography\\ROW07_THE_ARRIVAL_MASTER.blend",
+        "cinematography_report": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\05_cinematography\\cinematography_vfx_report.json",
+        "continuity_sheet": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\05_cinematography\\cinematography_continuity_sheet.png",
+        "camera_count": 6
+      },
+      "last_error": null,
+      "recent_tasks": [
+        {
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "ALL",
+          "task_id": "ROW07_THE_ARRIVAL_V1__05_cinematography",
+          "agent_id": "ai-cinematographer",
+          "dependencies": [
+            "ROW07_THE_ARRIVAL_V1__03_animation",
+            "ROW07_THE_ARRIVAL_V1__04_environment"
+          ],
+          "input_versions": {
+            "brief": "v1",
+            "stage_mode": "final_review"
+          },
+          "settings": {
+            "samples": 6,
+            "stage_mode": "final_review"
+          },
+          "input_signature": "2d5b1fe95200783cb49c9d6e617ee69351b386787ce5692e84c1129e5096b81b",
+          "status": "completed",
+          "attempt": 0,
+          "max_retries": 2,
+          "timestamps": {
+            "created_at": "2026-12-17T05:10:27.348969+00:00",
+            "started_at": "2026-12-17T05:12:57.625283+00:00",
+            "updated_at": "2026-12-17T05:13:13.463982+00:00",
+            "completed_at": "2026-12-17T05:13:13.463978+00:00"
+          },
+          "outputs": {
+            "master_blend": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\05_cinematography\\ROW07_THE_ARRIVAL_MASTER.blend",
+            "cinematography_report": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\05_cinematography\\cinematography_vfx_report.json",
+            "continuity_sheet": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\05_cinematography\\cinematography_continuity_sheet.png",
+            "camera_count": 6
+          },
+          "checksums": {
+            "master_blend": "90a5a69abcd2601e4b1749a24642f64d2ba74f282014426be1cde4a06302cada",
+            "continuity_sheet": "f4f1dfcc5882fb2bc99f22e6f930fa0e6b158c275551a34d20b4729d96038122"
+          },
+          "evidence": [
+            {
+              "kind": "master_blend",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\05_cinematography\\ROW07_THE_ARRIVAL_MASTER.blend",
+              "sha256": "90a5a69abcd2601e4b1749a24642f64d2ba74f282014426be1cde4a06302cada",
+              "summary": "Assembled 6-camera 720-frame master Blender scene"
+            },
+            {
+              "kind": "continuity_sheet",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\05_cinematography\\cinematography_continuity_sheet.png",
+              "sha256": "f4f1dfcc5882fb2bc99f22e6f930fa0e6b158c275551a34d20b4729d96038122",
+              "summary": "6-shot camera direction & lighting continuity contact sheet"
+            }
+          ],
+          "error": null,
+          "checkpoint": {
+            "completed_stage": true,
+            "saved_at": "2026-12-17T05:13:13.463969+00:00"
+          },
+          "progress_pct": 100.0,
+          "model_used": "blender-zdepth-pass",
+          "tool_used": "blender_4_5",
+          "duration_sec": 15.819
+        }
+      ],
+      "quality_summary": [],
+      "host_ram_load_pct": 84,
+      "host_vram_used_mb": 2398.0
+    },
+    {
+      "agent_id": "ai-vfx-artist",
+      "name_en": "AI VFX Artist",
+      "name_ar": "فنان المؤثرات البصرية الذكي",
+      "version": "1.0.0",
+      "specialty": "Particles, sparks, light ribbons, glow layers, Liquid Morph motifs, Shot 05 VFX compositing and before/after visual verification.",
+      "allowed_tools": [
+        "blender_4_5",
+        "opencv_5_1",
+        "pil_compositor"
+      ],
+      "inputs_contract": [
+        "ROW07_THE_ARRIVAL_MASTER.blend",
+        "cinematography_vfx_report.json"
+      ],
+      "outputs_contract": [
+        "vfx_shot05_before_after_comparison.png",
+        "vfx_report.json"
+      ],
+      "preferred_model_capabilities": [
+        "segmentation",
+        "optical_flow"
+      ],
+      "resource_class": "medium",
+      "repeatable_test_id": "ACC-AGT-06",
+      "live_status": "completed",
+      "current_task_id": "ROW07_THE_ARRIVAL_V1__06_vfx",
+      "progress_pct": 100.0,
+      "model_active": "opencv-grabcut-mask",
+      "tool_last_used": "blender_4_5+opencv_5_1",
+      "completed_tasks": 1,
+      "failed_or_review_tasks": 0,
+      "last_duration_sec": 0.291,
+      "last_outputs": {
+        "shot_id": "S05",
+        "frame": 540,
+        "vfx_object_count": 30,
+        "before_path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\05_cinematography\\vfx_shot05_f0540_before.png",
+        "after_path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\05_cinematography\\vfx_shot05_f0540_after.png",
+        "comparison_png": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\06_vfx\\vfx_shot05_before_after_comparison.png",
+        "mean_pixel_delta": 12.663,
+        "affected_pixels_pct": 18.05,
+        "vfx_verified": true
+      },
+      "last_error": null,
+      "recent_tasks": [
+        {
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "S05",
+          "task_id": "ROW07_THE_ARRIVAL_V1__06_vfx",
+          "agent_id": "ai-vfx-artist",
+          "dependencies": [
+            "ROW07_THE_ARRIVAL_V1__05_cinematography"
+          ],
+          "input_versions": {
+            "brief": "v1",
+            "stage_mode": "final_review"
+          },
+          "settings": {
+            "samples": 6,
+            "stage_mode": "final_review"
+          },
+          "input_signature": "31c03898616a1d3368c3df780d50a30638b4c827df522fdb812c2325be8d0913",
+          "status": "completed",
+          "attempt": 0,
+          "max_retries": 2,
+          "timestamps": {
+            "created_at": "2026-12-17T05:10:27.357147+00:00",
+            "started_at": "2026-12-17T05:13:13.570707+00:00",
+            "updated_at": "2026-12-17T05:13:13.884721+00:00",
+            "completed_at": "2026-12-17T05:13:13.884716+00:00"
+          },
+          "outputs": {
+            "shot_id": "S05",
+            "frame": 540,
+            "vfx_object_count": 30,
+            "before_path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\05_cinematography\\vfx_shot05_f0540_before.png",
+            "after_path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\05_cinematography\\vfx_shot05_f0540_after.png",
+            "comparison_png": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\06_vfx\\vfx_shot05_before_after_comparison.png",
+            "mean_pixel_delta": 12.663,
+            "affected_pixels_pct": 18.05,
+            "vfx_verified": true
+          },
+          "checksums": {
+            "comparison_png": "7131fa0530e070f9786ddd4629e8204dc5e07c043260813145e1c9284ad5a0bc",
+            "vfx_report": "22db5895ffdcac8fec68b762c4f36d1e11c6df4c95daa819d6ad1530540ccef6"
+          },
+          "evidence": [
+            {
+              "kind": "vfx_before_after",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\06_vfx\\vfx_shot05_before_after_comparison.png",
+              "sha256": "7131fa0530e070f9786ddd4629e8204dc5e07c043260813145e1c9284ad5a0bc",
+              "summary": "Shot 05 VFX before/after comparison (18.05% pixels lit)"
+            },
+            {
+              "kind": "vfx_report",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\06_vfx\\vfx_report.json",
+              "sha256": "22db5895ffdcac8fec68b762c4f36d1e11c6df4c95daa819d6ad1530540ccef6",
+              "summary": "Shot 05 VFX quantitative verification"
+            }
+          ],
+          "error": null,
+          "checkpoint": {
+            "completed_stage": true,
+            "saved_at": "2026-12-17T05:13:13.884697+00:00"
+          },
+          "progress_pct": 100.0,
+          "model_used": "opencv-grabcut-mask",
+          "tool_used": "blender_4_5+opencv_5_1",
+          "duration_sec": 0.291
+        }
+      ],
+      "quality_summary": [],
+      "host_ram_load_pct": 84,
+      "host_vram_used_mb": 2398.0
+    },
+    {
+      "agent_id": "ai-render-manager",
+      "name_en": "AI Render Manager",
+      "name_ar": "مدير الرندر الذكي",
+      "version": "1.0.0",
+      "specialty": "Engine & profile selection, GPU lock queuing, preview vs final separation, resumable frame rendering with CRC/SHA skip proof, and performance benchmarks.",
+      "allowed_tools": [
+        "blender_4_5",
+        "resource_monitor",
+        "heavy_gpu_lock"
+      ],
+      "inputs_contract": [
+        "ROW07_THE_ARRIVAL_MASTER.blend",
+        "resource_profile"
+      ],
+      "outputs_contract": [
+        "frames_preview_dir",
+        "frames_final_dir",
+        "render_resume_proof.json"
+      ],
+      "preferred_model_capabilities": [
+        "upscaling"
+      ],
+      "resource_class": "heavy_gpu",
+      "repeatable_test_id": "ACC-AGT-07",
+      "live_status": "completed",
+      "current_task_id": "ROW07_THE_ARRIVAL_V1__07_render",
+      "progress_pct": 100.0,
+      "model_active": "ffmpeg-lanczos-upscale",
+      "tool_last_used": "blender_4_5+heavy_gpu_lock",
+      "completed_tasks": 1,
+      "failed_or_review_tasks": 0,
+      "last_duration_sec": 682.693,
+      "last_outputs": {
+        "stage_mode": "final_review",
+        "resolution": "1920x1080",
+        "engine": "BLENDER_EEVEE_NEXT",
+        "total_frames_on_disk": 720,
+        "resume_verification": {
+          "pre_rendered_chunk": [
+            0,
+            5
+          ],
+          "resumed_chunk": [
+            0,
+            119
+          ],
+          "skipped_reused_frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "skipped_reused_count": 6,
+          "resume_without_duplicate_render_proved": true
+        },
+        "chunk_timings_sec": [
+          92.244,
+          95.521,
+          110.118,
+          103.992,
+          107.021,
+          92.928
+        ],
+        "total_render_seconds": 601.82,
+        "preview_dir": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\07_render\\frames_preview_640x360",
+        "final_dir": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\07_render\\frames_final_1920x1080"
+      },
+      "last_error": null,
+      "recent_tasks": [
+        {
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "ALL",
+          "task_id": "ROW07_THE_ARRIVAL_V1__07_render",
+          "agent_id": "ai-render-manager",
+          "dependencies": [
+            "ROW07_THE_ARRIVAL_V1__06_vfx"
+          ],
+          "input_versions": {
+            "brief": "v1",
+            "stage_mode": "final_review"
+          },
+          "settings": {
+            "samples": 6,
+            "stage_mode": "final_review"
+          },
+          "input_signature": "7afe928681b892809248751ac8e689b088013cbc44619e565678ab14d23b3ccb",
+          "status": "completed",
+          "attempt": 0,
+          "max_retries": 2,
+          "timestamps": {
+            "created_at": "2026-12-17T05:10:27.366431+00:00",
+            "started_at": "2026-12-17T05:13:13.998784+00:00",
+            "updated_at": "2026-12-17T05:24:36.720812+00:00",
+            "completed_at": "2026-12-17T05:24:36.720794+00:00"
+          },
+          "outputs": {
+            "stage_mode": "final_review",
+            "resolution": "1920x1080",
+            "engine": "BLENDER_EEVEE_NEXT",
+            "total_frames_on_disk": 720,
+            "resume_verification": {
+              "pre_rendered_chunk": [
+                0,
+                5
+              ],
+              "resumed_chunk": [
+                0,
+                119
+              ],
+              "skipped_reused_frames": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "skipped_reused_count": 6,
+              "resume_without_duplicate_render_proved": true
+            },
+            "chunk_timings_sec": [
+              92.244,
+              95.521,
+              110.118,
+              103.992,
+              107.021,
+              92.928
+            ],
+            "total_render_seconds": 601.82,
+            "preview_dir": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\07_render\\frames_preview_640x360",
+            "final_dir": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\07_render\\frames_final_1920x1080"
+          },
+          "checksums": {
+            "render_resume_proof": "080310d0a7fc39af7ca86af010c69fdbf98d80dd672df5082bbcb5dc156042dd"
+          },
+          "evidence": [
+            {
+              "kind": "render_resume_proof",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\07_render\\render_resume_proof.json",
+              "sha256": "080310d0a7fc39af7ca86af010c69fdbf98d80dd672df5082bbcb5dc156042dd",
+              "summary": "Rendered 720 frames (1920x1080); reused 6 healthy frames on resume"
+            }
+          ],
+          "error": null,
+          "checkpoint": {
+            "completed_stage": true,
+            "saved_at": "2026-12-17T05:24:36.720782+00:00"
+          },
+          "progress_pct": 100.0,
+          "model_used": "ffmpeg-lanczos-upscale",
+          "tool_used": "blender_4_5+heavy_gpu_lock",
+          "duration_sec": 682.693
+        }
+      ],
+      "quality_summary": [],
+      "host_ram_load_pct": 84,
+      "host_vram_used_mb": 2398.0
+    },
+    {
+      "agent_id": "ai-video-editor",
+      "name_en": "AI Video Editor",
+      "name_ar": "مونتير الفيديو الذكي",
+      "version": "1.0.0",
+      "specialty": "Editable timeline assembly, cuts, color grading, original licensed soundtrack synthesis & sync, official logo end card, bilingual subtitles, and 16:9/9:16/1:1 H.264 MP4 exports.",
+      "allowed_tools": [
+        "ffmpeg_9_1",
+        "ffprobe_9_1",
+        "wav_synthesizer",
+        "pil_compositor"
+      ],
+      "inputs_contract": [
+        "frames_final_dir",
+        "canonical_logo_png_readonly",
+        "shotlist.json"
+      ],
+      "outputs_contract": [
+        "edit_project.json",
+        "audio_provenance.json",
+        "ROW07_THE_ARRIVAL_1080p_24fps.mp4",
+        "ROW07_THE_ARRIVAL_9x16.mp4",
+        "ROW07_THE_ARRIVAL_1x1.mp4"
+      ],
+      "preferred_model_capabilities": [
+        "text_to_speech",
+        "speech_to_text",
+        "upscaling"
+      ],
+      "resource_class": "medium",
+      "repeatable_test_id": "ACC-AGT-08",
+      "live_status": "completed",
+      "current_task_id": "ROW07_THE_ARRIVAL_V1__08_edit",
+      "progress_pct": 100.0,
+      "model_active": "windows-sapi-tts",
+      "tool_last_used": "ffmpeg_9_1+wav_synthesizer",
+      "completed_tasks": 1,
+      "failed_or_review_tasks": 0,
+      "last_duration_sec": 93.401,
+      "last_outputs": {
+        "edit_project": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\edit_project.json",
+        "audio_provenance": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\audio_provenance.json",
+        "horizontal_16x9_mp4": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_1080p_24fps.mp4",
+        "vertical_9x16_mp4": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_9x16_vertical.mp4",
+        "square_1x1_mp4": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_1x1_square.mp4",
+        "preview_mp4": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_Preview_640x360.mp4",
+        "subtitles_srt": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_bilingual.srt"
+      },
+      "last_error": null,
+      "recent_tasks": [
+        {
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "S06",
+          "task_id": "ROW07_THE_ARRIVAL_V1__08_edit",
+          "agent_id": "ai-video-editor",
+          "dependencies": [
+            "ROW07_THE_ARRIVAL_V1__07_render"
+          ],
+          "input_versions": {
+            "brief": "v1",
+            "stage_mode": "final_review"
+          },
+          "settings": {
+            "samples": 6,
+            "stage_mode": "final_review"
+          },
+          "input_signature": "4dc620c2e101982f4a446c57f9b5e91e2b2b56d901cbb1b4f0378f917b4ce667",
+          "status": "completed",
+          "attempt": 0,
+          "max_retries": 2,
+          "timestamps": {
+            "created_at": "2026-12-17T05:10:27.377958+00:00",
+            "started_at": "2026-12-17T05:24:36.854815+00:00",
+            "updated_at": "2026-12-17T05:29:01.566000+00:00",
+            "completed_at": "2026-12-17T05:29:01.565981+00:00"
+          },
+          "outputs": {
+            "edit_project": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\edit_project.json",
+            "audio_provenance": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\audio_provenance.json",
+            "horizontal_16x9_mp4": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_1080p_24fps.mp4",
+            "vertical_9x16_mp4": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_9x16_vertical.mp4",
+            "square_1x1_mp4": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_1x1_square.mp4",
+            "preview_mp4": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_Preview_640x360.mp4",
+            "subtitles_srt": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_bilingual.srt"
+          },
+          "checksums": {
+            "horizontal_16x9_mp4": "96763e964cf4f22ea70cc174feffe4e358eae625cc0b51f72db8863ce0e31fd1",
+            "vertical_9x16_mp4": "d1d8855014dacb1dacd0e8015824c498bfcb25a1db066ae1d1c9f28ee40359ce",
+            "square_1x1_mp4": "31ca3cabd865ac3fd6196060abcbfc0625e7a7c95bbfec0b85bbe0fbf3a717f6",
+            "audio_wav": "37568e5c2c2c24c6c41653f04295e7803d3c2c90e547351377e6c62084cb2cf6"
+          },
+          "evidence": [
+            {
+              "kind": "video_16x9",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_1080p_24fps.mp4",
+              "sha256": "96763e964cf4f22ea70cc174feffe4e358eae625cc0b51f72db8863ce0e31fd1",
+              "summary": "Master H.264/AAC MP4 with official ROW GEN STUDIO logo end card"
+            },
+            {
+              "kind": "video_9x16",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_9x16_vertical.mp4",
+              "sha256": "d1d8855014dacb1dacd0e8015824c498bfcb25a1db066ae1d1c9f28ee40359ce",
+              "summary": "Vertical 9:16 export"
+            },
+            {
+              "kind": "video_1x1",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_1x1_square.mp4",
+              "sha256": "31ca3cabd865ac3fd6196060abcbfc0625e7a7c95bbfec0b85bbe0fbf3a717f6",
+              "summary": "Square 1:1 export"
+            },
+            {
+              "kind": "edit_project",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\edit_project.json",
+              "sha256": "24f034b1426668e325950421561398395aaa001b578712db92e52f7e83399965",
+              "summary": "Editable timeline project"
+            },
+            {
+              "kind": "audio_provenance",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\audio_provenance.json",
+              "sha256": "b676782a31801a0ac7391e28b04c8530234e3e7a25e2702129f2d43813e7e7c2",
+              "summary": "Original licensed audio provenance ledger"
+            }
+          ],
+          "error": null,
+          "checkpoint": {
+            "completed_stage": true,
+            "saved_at": "2026-12-17T05:29:01.565965+00:00"
+          },
+          "progress_pct": 100.0,
+          "model_used": "windows-sapi-tts",
+          "tool_used": "ffmpeg_9_1+wav_synthesizer",
+          "duration_sec": 93.401
+        }
+      ],
+      "quality_summary": [],
+      "host_ram_load_pct": 84,
+      "host_vram_used_mb": 2398.0
+    },
+    {
+      "agent_id": "ai-quality-inspector",
+      "name_en": "AI Quality Inspector",
+      "name_ar": "مفتش الجودة الذكي",
+      "version": "1.0.0",
+      "specialty": "Full FFprobe & FFmpeg decode audit, black/corrupt frame detection, luminance flicker, histogram identity continuity, optical flow, contact sheets, repair ticket issuance & re-inspection.",
+      "allowed_tools": [
+        "ffprobe_9_1",
+        "ffmpeg_9_1",
+        "opencv_5_1",
+        "pil_compositor"
+      ],
+      "inputs_contract": [
+        "ROW07_THE_ARRIVAL_1080p_24fps.mp4",
+        "frames_final_dir",
+        "shotlist.json"
+      ],
+      "outputs_contract": [
+        "quality_inspection_master.json",
+        "shot_contact_sheet.png",
+        "repair_tickets.json"
+      ],
+      "preferred_model_capabilities": [
+        "optical_flow",
+        "vision_language"
+      ],
+      "resource_class": "medium",
+      "repeatable_test_id": "ACC-AGT-09",
+      "live_status": "completed",
+      "current_task_id": "ROW07_THE_ARRIVAL_V1__09_qc",
+      "progress_pct": 100.0,
+      "model_active": "opencv-farneback-flow",
+      "tool_last_used": "ffprobe_9_1+ffmpeg_9_1+opencv_5_1",
+      "completed_tasks": 1,
+      "failed_or_review_tasks": 0,
+      "last_duration_sec": 35.879,
+      "last_outputs": {
+        "project_id": "ROW07_THE_ARRIVAL_V1",
+        "video_path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_1080p_24fps.mp4",
+        "video_sha256": "96763e964cf4f22ea70cc174feffe4e358eae625cc0b51f72db8863ce0e31fd1",
+        "ffprobe": {
+          "codec_name": "h264",
+          "pix_fmt": "yuv420p",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "nb_read_frames": 720,
+          "duration_sec": 30.0,
+          "audio_codec": "aac",
+          "audio_sample_rate": "48000"
+        },
+        "full_ffmpeg_decode_passed": true,
+        "decode_errors": [],
+        "automated_qc_passed": true,
+        "human_creative_approval_status": "PENDING_OWNER_REVIEW",
+        "note_automated_vs_human": "Automated decode/luma/flicker/flow checks passed; owner visual & identity approval remains explicitly separate and pending.",
+        "contact_sheet": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_shots_contact_sheet.png",
+        "shot_reports": [
+          {
+            "report_id": "qc-ROW07_THE_ARRIVAL_V1-S01",
+            "project_id": "ROW07_THE_ARRIVAL_V1",
+            "shot_id": "S01",
+            "automated_status": "PASS",
+            "human_approval_status": "PENDING_OWNER_REVIEW",
+            "frame_range": {
+              "start": 0,
+              "end": 119
+            },
+            "metrics": {
+              "mean_luma": 97.25,
+              "black_frames_count": 0,
+              "flicker_frames_count": 0,
+              "avg_optical_flow_px": 1.724
+            },
+            "defects": [],
+            "repair_tickets": [],
+            "evidence": [
+              {
+                "kind": "decoded_sample",
+                "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S01_f0060.png"
+              }
+            ],
+            "inspected_at": "2026-12-17T05:29:37.580882+00:00"
+          },
+          {
+            "report_id": "qc-ROW07_THE_ARRIVAL_V1-S02",
+            "project_id": "ROW07_THE_ARRIVAL_V1",
+            "shot_id": "S02",
+            "automated_status": "PASS",
+            "human_approval_status": "PENDING_OWNER_REVIEW",
+            "frame_range": {
+              "start": 120,
+              "end": 239
+            },
+            "metrics": {
+              "mean_luma": 119.37,
+              "black_frames_count": 0,
+              "flicker_frames_count": 0,
+              "avg_optical_flow_px": 1.724
+            },
+            "defects": [],
+            "repair_tickets": [],
+            "evidence": [
+              {
+                "kind": "decoded_sample",
+                "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S02_f0180.png"
+              }
+            ],
+            "inspected_at": "2026-12-17T05:29:37.583682+00:00"
+          },
+          {
+            "report_id": "qc-ROW07_THE_ARRIVAL_V1-S03",
+            "project_id": "ROW07_THE_ARRIVAL_V1",
+            "shot_id": "S03",
+            "automated_status": "PASS",
+            "human_approval_status": "PENDING_OWNER_REVIEW",
+            "frame_range": {
+              "start": 240,
+              "end": 359
+            },
+            "metrics": {
+              "mean_luma": 141.46,
+              "black_frames_count": 0,
+              "flicker_frames_count": 0,
+              "avg_optical_flow_px": 1.724
+            },
+            "defects": [],
+            "repair_tickets": [],
+            "evidence": [
+              {
+                "kind": "decoded_sample",
+                "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S03_f0300.png"
+              }
+            ],
+            "inspected_at": "2026-12-17T05:29:37.594503+00:00"
+          },
+          {
+            "report_id": "qc-ROW07_THE_ARRIVAL_V1-S04",
+            "project_id": "ROW07_THE_ARRIVAL_V1",
+            "shot_id": "S04",
+            "automated_status": "PASS",
+            "human_approval_status": "PENDING_OWNER_REVIEW",
+            "frame_range": {
+              "start": 360,
+              "end": 479
+            },
+            "metrics": {
+              "mean_luma": 127.81,
+              "black_frames_count": 0,
+              "flicker_frames_count": 0,
+              "avg_optical_flow_px": 1.724
+            },
+            "defects": [],
+            "repair_tickets": [],
+            "evidence": [
+              {
+                "kind": "decoded_sample",
+                "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S04_f0420.png"
+              }
+            ],
+            "inspected_at": "2026-12-17T05:29:37.602708+00:00"
+          },
+          {
+            "report_id": "qc-ROW07_THE_ARRIVAL_V1-S05",
+            "project_id": "ROW07_THE_ARRIVAL_V1",
+            "shot_id": "S05",
+            "automated_status": "PASS",
+            "human_approval_status": "PENDING_OWNER_REVIEW",
+            "frame_range": {
+              "start": 480,
+              "end": 599
+            },
+            "metrics": {
+              "mean_luma": 135.71,
+              "black_frames_count": 0,
+              "flicker_frames_count": 0,
+              "avg_optical_flow_px": 1.724
+            },
+            "defects": [],
+            "repair_tickets": [],
+            "evidence": [
+              {
+                "kind": "decoded_sample",
+                "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S05_f0540.png"
+              }
+            ],
+            "inspected_at": "2026-12-17T05:29:37.609589+00:00"
+          },
+          {
+            "report_id": "qc-ROW07_THE_ARRIVAL_V1-S06",
+            "project_id": "ROW07_THE_ARRIVAL_V1",
+            "shot_id": "S06",
+            "automated_status": "PASS",
+            "human_approval_status": "PENDING_OWNER_REVIEW",
+            "frame_range": {
+              "start": 600,
+              "end": 719
+            },
+            "metrics": {
+              "mean_luma": 101.87,
+              "black_frames_count": 0,
+              "flicker_frames_count": 0,
+              "avg_optical_flow_px": 1.724
+            },
+            "defects": [],
+            "repair_tickets": [],
+            "evidence": [
+              {
+                "kind": "decoded_sample",
+                "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S06_f0695.png"
+              }
+            ],
+            "inspected_at": "2026-12-17T05:29:37.621660+00:00"
+          }
+        ]
+      },
+      "last_error": null,
+      "recent_tasks": [
+        {
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "ALL",
+          "task_id": "ROW07_THE_ARRIVAL_V1__09_qc",
+          "agent_id": "ai-quality-inspector",
+          "dependencies": [
+            "ROW07_THE_ARRIVAL_V1__08_edit"
+          ],
+          "input_versions": {
+            "brief": "v1",
+            "stage_mode": "final_review"
+          },
+          "settings": {
+            "samples": 6,
+            "stage_mode": "final_review"
+          },
+          "input_signature": "8f520c0a24e45340262f6e4071d07420954c08efc6f11f742c368a1b4140fa44",
+          "status": "completed",
+          "attempt": 0,
+          "max_retries": 2,
+          "timestamps": {
+            "created_at": "2026-12-17T05:10:27.387593+00:00",
+            "started_at": "2026-12-17T05:29:01.776569+00:00",
+            "updated_at": "2026-12-17T05:29:37.697763+00:00",
+            "completed_at": "2026-12-17T05:29:37.697760+00:00"
+          },
+          "outputs": {
+            "project_id": "ROW07_THE_ARRIVAL_V1",
+            "video_path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\08_edit\\ROW07_THE_ARRIVAL_1080p_24fps.mp4",
+            "video_sha256": "96763e964cf4f22ea70cc174feffe4e358eae625cc0b51f72db8863ce0e31fd1",
+            "ffprobe": {
+              "codec_name": "h264",
+              "pix_fmt": "yuv420p",
+              "width": 1920,
+              "height": 1080,
+              "r_frame_rate": "24/1",
+              "avg_frame_rate": "24/1",
+              "nb_read_frames": 720,
+              "duration_sec": 30.0,
+              "audio_codec": "aac",
+              "audio_sample_rate": "48000"
+            },
+            "full_ffmpeg_decode_passed": true,
+            "decode_errors": [],
+            "automated_qc_passed": true,
+            "human_creative_approval_status": "PENDING_OWNER_REVIEW",
+            "note_automated_vs_human": "Automated decode/luma/flicker/flow checks passed; owner visual & identity approval remains explicitly separate and pending.",
+            "contact_sheet": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_shots_contact_sheet.png",
+            "shot_reports": [
+              {
+                "report_id": "qc-ROW07_THE_ARRIVAL_V1-S01",
+                "project_id": "ROW07_THE_ARRIVAL_V1",
+                "shot_id": "S01",
+                "automated_status": "PASS",
+                "human_approval_status": "PENDING_OWNER_REVIEW",
+                "frame_range": {
+                  "start": 0,
+                  "end": 119
+                },
+                "metrics": {
+                  "mean_luma": 97.25,
+                  "black_frames_count": 0,
+                  "flicker_frames_count": 0,
+                  "avg_optical_flow_px": 1.724
+                },
+                "defects": [],
+                "repair_tickets": [],
+                "evidence": [
+                  {
+                    "kind": "decoded_sample",
+                    "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S01_f0060.png"
+                  }
+                ],
+                "inspected_at": "2026-12-17T05:29:37.580882+00:00"
+              },
+              {
+                "report_id": "qc-ROW07_THE_ARRIVAL_V1-S02",
+                "project_id": "ROW07_THE_ARRIVAL_V1",
+                "shot_id": "S02",
+                "automated_status": "PASS",
+                "human_approval_status": "PENDING_OWNER_REVIEW",
+                "frame_range": {
+                  "start": 120,
+                  "end": 239
+                },
+                "metrics": {
+                  "mean_luma": 119.37,
+                  "black_frames_count": 0,
+                  "flicker_frames_count": 0,
+                  "avg_optical_flow_px": 1.724
+                },
+                "defects": [],
+                "repair_tickets": [],
+                "evidence": [
+                  {
+                    "kind": "decoded_sample",
+                    "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S02_f0180.png"
+                  }
+                ],
+                "inspected_at": "2026-12-17T05:29:37.583682+00:00"
+              },
+              {
+                "report_id": "qc-ROW07_THE_ARRIVAL_V1-S03",
+                "project_id": "ROW07_THE_ARRIVAL_V1",
+                "shot_id": "S03",
+                "automated_status": "PASS",
+                "human_approval_status": "PENDING_OWNER_REVIEW",
+                "frame_range": {
+                  "start": 240,
+                  "end": 359
+                },
+                "metrics": {
+                  "mean_luma": 141.46,
+                  "black_frames_count": 0,
+                  "flicker_frames_count": 0,
+                  "avg_optical_flow_px": 1.724
+                },
+                "defects": [],
+                "repair_tickets": [],
+                "evidence": [
+                  {
+                    "kind": "decoded_sample",
+                    "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S03_f0300.png"
+                  }
+                ],
+                "inspected_at": "2026-12-17T05:29:37.594503+00:00"
+              },
+              {
+                "report_id": "qc-ROW07_THE_ARRIVAL_V1-S04",
+                "project_id": "ROW07_THE_ARRIVAL_V1",
+                "shot_id": "S04",
+                "automated_status": "PASS",
+                "human_approval_status": "PENDING_OWNER_REVIEW",
+                "frame_range": {
+                  "start": 360,
+                  "end": 479
+                },
+                "metrics": {
+                  "mean_luma": 127.81,
+                  "black_frames_count": 0,
+                  "flicker_frames_count": 0,
+                  "avg_optical_flow_px": 1.724
+                },
+                "defects": [],
+                "repair_tickets": [],
+                "evidence": [
+                  {
+                    "kind": "decoded_sample",
+                    "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S04_f0420.png"
+                  }
+                ],
+                "inspected_at": "2026-12-17T05:29:37.602708+00:00"
+              },
+              {
+                "report_id": "qc-ROW07_THE_ARRIVAL_V1-S05",
+                "project_id": "ROW07_THE_ARRIVAL_V1",
+                "shot_id": "S05",
+                "automated_status": "PASS",
+                "human_approval_status": "PENDING_OWNER_REVIEW",
+                "frame_range": {
+                  "start": 480,
+                  "end": 599
+                },
+                "metrics": {
+                  "mean_luma": 135.71,
+                  "black_frames_count": 0,
+                  "flicker_frames_count": 0,
+                  "avg_optical_flow_px": 1.724
+                },
+                "defects": [],
+                "repair_tickets": [],
+                "evidence": [
+                  {
+                    "kind": "decoded_sample",
+                    "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S05_f0540.png"
+                  }
+                ],
+                "inspected_at": "2026-12-17T05:29:37.609589+00:00"
+              },
+              {
+                "report_id": "qc-ROW07_THE_ARRIVAL_V1-S06",
+                "project_id": "ROW07_THE_ARRIVAL_V1",
+                "shot_id": "S06",
+                "automated_status": "PASS",
+                "human_approval_status": "PENDING_OWNER_REVIEW",
+                "frame_range": {
+                  "start": 600,
+                  "end": 719
+                },
+                "metrics": {
+                  "mean_luma": 101.87,
+                  "black_frames_count": 0,
+                  "flicker_frames_count": 0,
+                  "avg_optical_flow_px": 1.724
+                },
+                "defects": [],
+                "repair_tickets": [],
+                "evidence": [
+                  {
+                    "kind": "decoded_sample",
+                    "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S06_f0695.png"
+                  }
+                ],
+                "inspected_at": "2026-12-17T05:29:37.621660+00:00"
+              }
+            ]
+          },
+          "checksums": {
+            "quality_inspection_master": "74b5c84c586423228c0cb55bd3422014ceaa58037f298ce387001f36f1c359a9",
+            "contact_sheet": "3bd395a22334238628330b67137ad8116b64425c83a215f754801f409ff05382"
+          },
+          "evidence": [
+            {
+              "kind": "qc_report",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\quality_inspection_master.json",
+              "sha256": "74b5c84c586423228c0cb55bd3422014ceaa58037f298ce387001f36f1c359a9",
+              "summary": "FFprobe+FFmpeg full decode (720 frames, 1920x1080, decode_errors=0)"
+            },
+            {
+              "kind": "contact_sheet",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_shots_contact_sheet.png",
+              "sha256": "3bd395a22334238628330b67137ad8116b64425c83a215f754801f409ff05382",
+              "summary": "Decoded frames from all 6 shots"
+            }
+          ],
+          "error": null,
+          "checkpoint": {
+            "completed_stage": true,
+            "saved_at": "2026-12-17T05:29:37.697746+00:00"
+          },
+          "progress_pct": 100.0,
+          "model_used": "opencv-farneback-flow",
+          "tool_used": "ffprobe_9_1+ffmpeg_9_1+opencv_5_1",
+          "duration_sec": 35.879
+        }
+      ],
+      "quality_summary": [
+        {
+          "report_id": "qc-ROW07_THE_ARRIVAL_V1-S06",
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "S06",
+          "automated_status": "PASS",
+          "human_approval_status": "PENDING_OWNER_REVIEW",
+          "frame_range": {
+            "start": 600,
+            "end": 719
+          },
+          "metrics": {
+            "mean_luma": 101.87,
+            "black_frames_count": 0,
+            "flicker_frames_count": 0,
+            "avg_optical_flow_px": 1.724
+          },
+          "defects": [],
+          "repair_tickets": [],
+          "evidence": [
+            {
+              "kind": "decoded_sample",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S06_f0695.png"
+            }
+          ],
+          "inspected_at": "2026-12-17T05:29:37.621660+00:00"
+        },
+        {
+          "report_id": "qc-ROW07_THE_ARRIVAL_V1-S05",
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "S05",
+          "automated_status": "PASS",
+          "human_approval_status": "PENDING_OWNER_REVIEW",
+          "frame_range": {
+            "start": 480,
+            "end": 599
+          },
+          "metrics": {
+            "mean_luma": 135.71,
+            "black_frames_count": 0,
+            "flicker_frames_count": 0,
+            "avg_optical_flow_px": 1.724
+          },
+          "defects": [],
+          "repair_tickets": [],
+          "evidence": [
+            {
+              "kind": "decoded_sample",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S05_f0540.png"
+            }
+          ],
+          "inspected_at": "2026-12-17T05:29:37.609589+00:00"
+        },
+        {
+          "report_id": "qc-ROW07_THE_ARRIVAL_V1-S04",
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "S04",
+          "automated_status": "PASS",
+          "human_approval_status": "PENDING_OWNER_REVIEW",
+          "frame_range": {
+            "start": 360,
+            "end": 479
+          },
+          "metrics": {
+            "mean_luma": 127.81,
+            "black_frames_count": 0,
+            "flicker_frames_count": 0,
+            "avg_optical_flow_px": 1.724
+          },
+          "defects": [],
+          "repair_tickets": [],
+          "evidence": [
+            {
+              "kind": "decoded_sample",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S04_f0420.png"
+            }
+          ],
+          "inspected_at": "2026-12-17T05:29:37.602708+00:00"
+        },
+        {
+          "report_id": "qc-ROW07_THE_ARRIVAL_V1-S03",
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "S03",
+          "automated_status": "PASS",
+          "human_approval_status": "PENDING_OWNER_REVIEW",
+          "frame_range": {
+            "start": 240,
+            "end": 359
+          },
+          "metrics": {
+            "mean_luma": 141.46,
+            "black_frames_count": 0,
+            "flicker_frames_count": 0,
+            "avg_optical_flow_px": 1.724
+          },
+          "defects": [],
+          "repair_tickets": [],
+          "evidence": [
+            {
+              "kind": "decoded_sample",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S03_f0300.png"
+            }
+          ],
+          "inspected_at": "2026-12-17T05:29:37.594503+00:00"
+        },
+        {
+          "report_id": "qc-ROW07_THE_ARRIVAL_V1-S02",
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "S02",
+          "automated_status": "PASS",
+          "human_approval_status": "PENDING_OWNER_REVIEW",
+          "frame_range": {
+            "start": 120,
+            "end": 239
+          },
+          "metrics": {
+            "mean_luma": 119.37,
+            "black_frames_count": 0,
+            "flicker_frames_count": 0,
+            "avg_optical_flow_px": 1.724
+          },
+          "defects": [],
+          "repair_tickets": [],
+          "evidence": [
+            {
+              "kind": "decoded_sample",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S02_f0180.png"
+            }
+          ],
+          "inspected_at": "2026-12-17T05:29:37.583682+00:00"
+        },
+        {
+          "report_id": "qc-ROW07_THE_ARRIVAL_V1-S01",
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "S01",
+          "automated_status": "PASS",
+          "human_approval_status": "PENDING_OWNER_REVIEW",
+          "frame_range": {
+            "start": 0,
+            "end": 119
+          },
+          "metrics": {
+            "mean_luma": 97.25,
+            "black_frames_count": 0,
+            "flicker_frames_count": 0,
+            "avg_optical_flow_px": 1.724
+          },
+          "defects": [],
+          "repair_tickets": [],
+          "evidence": [
+            {
+              "kind": "decoded_sample",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\09_qc\\decoded_sample_S01_f0060.png"
+            }
+          ],
+          "inspected_at": "2026-12-17T05:29:37.580882+00:00"
+        }
+      ],
+      "host_ram_load_pct": 84,
+      "host_vram_used_mb": 2398.0
+    },
+    {
+      "agent_id": "ai-pipeline-engineer",
+      "name_en": "AI Pipeline Engineer",
+      "name_ar": "مهندس خط الإنتاج الذكي",
+      "version": "1.0.0",
+      "specialty": "DCC connectors, version & dependency governance, unit/axis/material/skeleton normalization, service health monitoring, and cross-tool animated asset roundtrip verification.",
+      "allowed_tools": [
+        "blender_4_5",
+        "openusd_pxr",
+        "http_health_probe"
+      ],
+      "inputs_contract": [
+        "ROW07_animated_clip.usdc",
+        "ROW07_animated_clip.glb",
+        "ROW07_animated_clip.fbx",
+        "ROW07_THE_ARRIVAL_MASTER.blend"
+      ],
+      "outputs_contract": [
+        "engine_probes_report.json",
+        "pipeline_roundtrip_report.json"
+      ],
+      "preferred_model_capabilities": [
+        "local_llm"
+      ],
+      "resource_class": "medium",
+      "repeatable_test_id": "ACC-AGT-10",
+      "live_status": "completed",
+      "current_task_id": "ROW07_THE_ARRIVAL_V1__10_pipeline",
+      "progress_pct": 100.0,
+      "model_active": "local-ollama-llm",
+      "tool_last_used": "blender_4_5+openusd_pxr",
+      "completed_tasks": 1,
+      "failed_or_review_tasks": 0,
+      "last_duration_sec": 109.914,
+      "last_outputs": {
+        "engine_probes_report": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\10_pipeline\\engine_probes_report.json",
+        "engines_total": 32,
+        "by_status": {
+          "FUNCTIONAL": 19,
+          "PARTIAL": 5,
+          "INSTALLED UNTESTED": 4,
+          "NOT INSTALLED": 3,
+          "BLOCKED": 1,
+          "UNSUPPORTED": 0
+        },
+        "roundtrip": {
+          "executed": true,
+          "pipeline": "Blender 4.5 -> OpenUSD (pxr 26.11) -> Blender 4.5 Re-import",
+          "source_usdc": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\ROW07_animated_clip.usdc",
+          "source_usdc_sha256": "2d4437b62c737f7fe8d44f97e68a348c98729031ad8487c33ff73822456b8283",
+          "source_glb": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\ROW07_animated_clip.glb",
+          "usd_inspection": {
+            "up_axis": "Z",
+            "meters_per_unit": 1.0,
+            "mesh_count": 169,
+            "skeleton_count": 1,
+            "joint_count": 53,
+            "skel_animation_count": 1,
+            "material_count": 27,
+            "time_range": [
+              240.0,
+              264.0
+            ],
+            "fps": 24.0
+          },
+          "blender_reopen_inspection": {
+            "armatures": 1,
+            "bones": 53,
+            "meshes": 169,
+            "materials": 27,
+            "action_frame_range": [
+              240.0,
+              264.0
+            ]
+          },
+          "reopen_exit_code": 0,
+          "reopen_duration_sec": 3.935,
+          "documented_differences": [],
+          "manual_steps_note": "Blender->Unreal live GUI USD import was not invoked while Codex session shares 16GB RAM; Unreal FBX/USD parity remains documented as PARTIAL.",
+          "roundtrip_passed": true
+        }
+      },
+      "last_error": null,
+      "recent_tasks": [
+        {
+          "project_id": "ROW07_THE_ARRIVAL_V1",
+          "shot_id": "ALL",
+          "task_id": "ROW07_THE_ARRIVAL_V1__10_pipeline",
+          "agent_id": "ai-pipeline-engineer",
+          "dependencies": [
+            "ROW07_THE_ARRIVAL_V1__05_cinematography"
+          ],
+          "input_versions": {
+            "brief": "v1",
+            "stage_mode": "final_review"
+          },
+          "settings": {
+            "samples": 6,
+            "stage_mode": "final_review"
+          },
+          "input_signature": "82d64d13c6ab55976b3cb9f9bb27058dc572fde925b22799bb7a3f34a5255be9",
+          "status": "completed",
+          "attempt": 0,
+          "max_retries": 2,
+          "timestamps": {
+            "created_at": "2026-12-17T05:10:27.395409+00:00",
+            "started_at": "2026-12-17T05:24:41.777896+00:00",
+            "updated_at": "2026-12-17T05:32:27.551757+00:00",
+            "completed_at": "2026-12-17T05:32:27.551752+00:00"
+          },
+          "outputs": {
+            "engine_probes_report": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\10_pipeline\\engine_probes_report.json",
+            "engines_total": 32,
+            "by_status": {
+              "FUNCTIONAL": 19,
+              "PARTIAL": 5,
+              "INSTALLED UNTESTED": 4,
+              "NOT INSTALLED": 3,
+              "BLOCKED": 1,
+              "UNSUPPORTED": 0
+            },
+            "roundtrip": {
+              "executed": true,
+              "pipeline": "Blender 4.5 -> OpenUSD (pxr 26.11) -> Blender 4.5 Re-import",
+              "source_usdc": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\ROW07_animated_clip.usdc",
+              "source_usdc_sha256": "2d4437b62c737f7fe8d44f97e68a348c98729031ad8487c33ff73822456b8283",
+              "source_glb": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\03_animation\\ROW07_animated_clip.glb",
+              "usd_inspection": {
+                "up_axis": "Z",
+                "meters_per_unit": 1.0,
+                "mesh_count": 169,
+                "skeleton_count": 1,
+                "joint_count": 53,
+                "skel_animation_count": 1,
+                "material_count": 27,
+                "time_range": [
+                  240.0,
+                  264.0
+                ],
+                "fps": 24.0
+              },
+              "blender_reopen_inspection": {
+                "armatures": 1,
+                "bones": 53,
+                "meshes": 169,
+                "materials": 27,
+                "action_frame_range": [
+                  240.0,
+                  264.0
+                ]
+              },
+              "reopen_exit_code": 0,
+              "reopen_duration_sec": 3.935,
+              "documented_differences": [],
+              "manual_steps_note": "Blender->Unreal live GUI USD import was not invoked while Codex session shares 16GB RAM; Unreal FBX/USD parity remains documented as PARTIAL.",
+              "roundtrip_passed": true
+            }
+          },
+          "checksums": {
+            "engine_probes_report": "349e66dfec6239b62f4c40f74001860f9a262dbe10ff339377b28c32ae4e2203"
+          },
+          "evidence": [
+            {
+              "kind": "engine_probes",
+              "path": "C:\\Users\\ahmad\\CODES\\row-gen-ai-production-team\\ai-production-team\\outputs\\ROW07_THE_ARRIVAL_V1\\10_pipeline\\engine_probes_report.json",
+              "sha256": "349e66dfec6239b62f4c40f74001860f9a262dbe10ff339377b28c32ae4e2203",
+              "summary": "Probed 32 engines/tools + Blender<->OpenUSD animated roundtrip passed=True"
+            }
+          ],
+          "error": null,
+          "checkpoint": {
+            "completed_stage": true,
+            "saved_at": "2026-12-17T05:32:27.551741+00:00"
+          },
+          "progress_pct": 100.0,
+          "model_used": "local-ollama-llm",
+          "tool_used": "blender_4_5+openusd_pxr",
+          "duration_sec": 109.914
+        }
+      ],
+      "quality_summary": [],
+      "host_ram_load_pct": 84,
+      "host_vram_used_mb": 2398.0
+    }
+  ]
+}

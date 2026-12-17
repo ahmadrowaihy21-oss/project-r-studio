@@ -17,3 +17,25 @@ The browser keeps the same request UUID for unchanged retries. Separate Resend i
 Run `npm test` for validation, escaping, stable retry payloads, provider failure, partial success, and missing-key behavior. Run `npm run build` for syntax checks. Keep secrets outside the repository and the publish directory.
 
 No team workspace files or entry link are included. This does not constitute an audit of permissions on the separately hosted internal workspace.
+
+---
+
+# Appendix: ROW GEN STUDIO | AI Production Team V1.0 (Branch `feature/antigravity-ai-production-team`)
+
+This branch adds the isolated, local-first **ROW GEN STUDIO AI Production Team V1.0** inside `ai-production-team/` without altering the public Netlify website (`public/`, `netlify/`, `package.json`, `tests/service-request.test.mjs`).
+
+## Key Components
+- **10 Executable AI Production Agents** (`AI-TEAM-REGISTRY.json`): AI Director, AI Character Artist, AI Animation Engineer, AI Environment Artist, AI Cinematographer, AI VFX Artist, AI Render Manager, AI Video Editor, AI Quality Inspector, AI Pipeline Engineer.
+- **ROW AI Production Orchestrator** (`ai-production-team/orchestrator/`): JSON Schema Draft 2020-12 contract validation (dispatch & receipt), persistent SQLite DAG queue, crash recovery, idempotency deduplication, bounded auto-retry (max 2 → human review), selective downstream invalidation, local-first Model Router (13 capabilities), Resource Manager (`ECO/BALANCED/PERFORMANCE/CINEMATIC/AUTO` + shared Windows byte-0 GPU lock), and ROW Production Evolution Engine.
+- **AI Production Control Room UI** (`http://127.0.0.1:8820`): Dark responsive Arabic (RTL) / English (LTR) dashboard with all 22 operational pages and 11 live persisted production actions.
+- **Verified Production Showcase (`ROW-07 — THE ARRIVAL`)**: 30.0s, native 1920×1080, constant 24 fps, 720 frames, H.264/AAC MP4 rendered from canonical read-only `ABO7MEED-07.blend` and official `ROW-GEN-STUDIO-Logo.png`.
+
+## Quick Start (Windows PowerShell)
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Start-ROW-Production.ps1
+powershell -ExecutionPolicy Bypass -File .\Check-ROW-Health.ps1
+powershell -ExecutionPolicy Bypass -File .\Test-ROW-Production.ps1
+powershell -ExecutionPolicy Bypass -File .\Stop-ROW-Production.ps1
+```
+See `ARCHITECTURE.md`, `INSTALLATION.md`, `INTEGRATION-MATRIX.md`, `CODEX-HANDOFF.md`, `TEST-RESULTS.json`, and `FINAL-REPORT-AR.md` for complete technical documentation and evidence.
+

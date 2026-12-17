@@ -1,0 +1,116 @@
+{
+  "workflow_id": "row07-the-arrival-v1",
+  "version": "1.0.0",
+  "project_id": "ROW07_THE_ARRIVAL_V1",
+  "title": "ROW-07 — THE ARRIVAL",
+  "stage_mode": "final_review",
+  "target_spec": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "duration_seconds": 30.0,
+    "total_frames": 720,
+    "codec": "H.264/AAC MP4"
+  },
+  "stages": [
+    {
+      "task_id": "ROW07_THE_ARRIVAL_V1__01_director",
+      "shot_id": "ALL",
+      "agent_id": "ai-director",
+      "dependencies": [],
+      "status": "completed",
+      "duration_sec": 0.185
+    },
+    {
+      "task_id": "ROW07_THE_ARRIVAL_V1__02_character",
+      "shot_id": "S02",
+      "agent_id": "ai-character-artist",
+      "dependencies": [
+        "ROW07_THE_ARRIVAL_V1__01_director"
+      ],
+      "status": "completed",
+      "duration_sec": 5.519
+    },
+    {
+      "task_id": "ROW07_THE_ARRIVAL_V1__03_animation",
+      "shot_id": "S03",
+      "agent_id": "ai-animation-engineer",
+      "dependencies": [
+        "ROW07_THE_ARRIVAL_V1__02_character"
+      ],
+      "status": "completed",
+      "duration_sec": 65.628
+    },
+    {
+      "task_id": "ROW07_THE_ARRIVAL_V1__04_environment",
+      "shot_id": "S01",
+      "agent_id": "ai-environment-artist",
+      "dependencies": [
+        "ROW07_THE_ARRIVAL_V1__01_director"
+      ],
+      "status": "completed",
+      "duration_sec": 32.741
+    },
+    {
+      "task_id": "ROW07_THE_ARRIVAL_V1__05_cinematography",
+      "shot_id": "ALL",
+      "agent_id": "ai-cinematographer",
+      "dependencies": [
+        "ROW07_THE_ARRIVAL_V1__03_animation",
+        "ROW07_THE_ARRIVAL_V1__04_environment"
+      ],
+      "status": "completed",
+      "duration_sec": 15.819
+    },
+    {
+      "task_id": "ROW07_THE_ARRIVAL_V1__06_vfx",
+      "shot_id": "S05",
+      "agent_id": "ai-vfx-artist",
+      "dependencies": [
+        "ROW07_THE_ARRIVAL_V1__05_cinematography"
+      ],
+      "status": "completed",
+      "duration_sec": 0.291
+    },
+    {
+      "task_id": "ROW07_THE_ARRIVAL_V1__07_render",
+      "shot_id": "ALL",
+      "agent_id": "ai-render-manager",
+      "dependencies": [
+        "ROW07_THE_ARRIVAL_V1__06_vfx"
+      ],
+      "status": "completed",
+      "duration_sec": 682.693
+    },
+    {
+      "task_id": "ROW07_THE_ARRIVAL_V1__08_edit",
+      "shot_id": "S06",
+      "agent_id": "ai-video-editor",
+      "dependencies": [
+        "ROW07_THE_ARRIVAL_V1__07_render"
+      ],
+      "status": "completed",
+      "duration_sec": 93.401
+    },
+    {
+      "task_id": "ROW07_THE_ARRIVAL_V1__09_qc",
+      "shot_id": "ALL",
+      "agent_id": "ai-quality-inspector",
+      "dependencies": [
+        "ROW07_THE_ARRIVAL_V1__08_edit"
+      ],
+      "status": "completed",
+      "duration_sec": 35.879
+    },
+    {
+      "task_id": "ROW07_THE_ARRIVAL_V1__10_pipeline",
+      "shot_id": "ALL",
+      "agent_id": "ai-pipeline-engineer",
+      "dependencies": [
+        "ROW07_THE_ARRIVAL_V1__05_cinematography"
+      ],
+      "status": "completed",
+      "duration_sec": 109.914
+    }
+  ]
+}
