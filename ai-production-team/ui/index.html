@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROW GEN STUDIO | AI Production Control Room</title>
+  <link rel="stylesheet" href="/ui/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">RG</div>
+        <div>
+          <div class="brand-title">ROW GEN STUDIO</div>
+          <div class="brand-sub" data-i18n="subtitle">غرفة تحكم فريق الإنتاج الذكي V1.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-groups" id="nav-groups">
+        <div class="nav-group">
+          <div class="nav-group-label" data-i18n="grp_mgmt">الإدارة</div>
+          <button class="nav-item active" data-page="executive" data-i18n="pg_executive">لوحة القيادة التنفيذية</button>
+          <button class="nav-item" data-page="ai-team" data-i18n="pg_ai_team">فريق الوكلاء العشرة</button>
+          <button class="nav-item" data-page="director" data-i18n="pg_director">مساحة المخرج</button>
+          <button class="nav-item" data-page="projects" data-i18n="pg_projects">المشاريع</button>
+          <button class="nav-item" data-page="storyboard" data-i18n="pg_storyboard">اللوحة القصصية</button>
+          <button class="nav-item" data-page="scene-manager" data-i18n="pg_scene_manager">إدارة المشاهد</button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label" data-i18n="grp_prod">الإنتاج</div>
+          <button class="nav-item" data-page="character-studio" data-i18n="pg_character">استوديو الشخصيات</button>
+          <button class="nav-item" data-page="animation-studio" data-i18n="pg_animation">استوديو التحريك</button>
+          <button class="nav-item" data-page="environment-studio" data-i18n="pg_environment">استوديو البيئات</button>
+          <button class="nav-item" data-page="cinematography" data-i18n="pg_cinematography">التصوير والكاميرا</button>
+          <button class="nav-item" data-page="vfx-studio" data-i18n="pg_vfx">استوديو المؤثرات VFX</button>
+          <button class="nav-item" data-page="render-farm" data-i18n="pg_render_farm">مزرعة الرندر</button>
+          <button class="nav-item" data-page="video-editor" data-i18n="pg_video_editor">محرر الفيديو</button>
+          <button class="nav-item" data-page="quality-control" data-i18n="pg_qc">فحص الجودة QC</button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label" data-i18n="grp_ops">التشغيل</div>
+          <button class="nav-item" data-page="asset-library" data-i18n="pg_assets">مكتبة الأصول</button>
+          <button class="nav-item" data-page="model-manager" data-i18n="pg_models">مدير النماذج</button>
+          <button class="nav-item" data-page="skills-library" data-i18n="pg_skills">مكتبة المهارات</button>
+          <button class="nav-item" data-page="engine-integrations" data-i18n="pg_engines">تكاملات المحركات</button>
+          <button class="nav-item" data-page="evolution-center" data-i18n="pg_evolution">مركز التطوير الذاتي</button>
+          <button class="nav-item" data-page="system-health" data-i18n="pg_health">صحة النظام والموارد</button>
+          <button class="nav-item" data-page="logs" data-i18n="pg_logs">السجلات والتدقيق</button>
+          <button class="nav-item" data-page="settings" data-i18n="pg_settings">الإعدادات</button>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="btn-ghost mobile-only">☰</button>
+          <h1 id="page-title">لوحة القيادة التنفيذية</h1>
+          <span class="badge badge-ok" id="sse-badge">LIVE</span>
+        </div>
+        <div class="topbar-right">
+          <div class="telemetry-pills" id="telemetry-pills"></div>
+          <select id="resource-mode-select" class="select-compact" title="Resource Profile">
+            <option value="AUTO">AUTO</option>
+            <option value="ECO">ECO</option>
+            <option value="BALANCED">BALANCED</option>
+            <option value="PERFORMANCE">PERFORMANCE</option>
+            <option value="CINEMATIC">CINEMATIC</option>
+          </select>
+          <button id="lang-toggle" class="btn-outline">EN</button>
+          <button id="btn-open-create" class="btn-primary" data-i18n="btn_create_prod">+ إنشاء إنتاج</button>
+        </div>
+      </header>
+
+      <div id="toast-bar" class="toast hidden"></div>
+
+      <main class="content" id="page-content">
+        <div class="loading-box">جاري تحميل البيانات الفعلية من خادم Orchestrator...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Production Modal -->
+  <div id="create-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 data-i18n="modal_create_title">إنشاء إنتاج جديد (Create Production)</h2>
+        <button id="close-create-modal" class="btn-ghost">✕</button>
+      </div>
+      <form id="create-prod-form" class="form-stack">
+        <label>
+          <span data-i18n="lbl_title">عنوان الإنتاج</span>
+          <input id="inp-title" required value="ROW-07 — THE ARRIVAL" />
+        </label>
+        <label>
+          <span data-i18n="lbl_brief">الملخص الإبداعي (Brief)</span>
+          <textarea id="inp-brief" rows="3" required>30s 1080p 24fps sunset futuristic city arrival film starring canonical ROW-07 with official ROW GEN STUDIO logo.</textarea>
+        </label>
+        <label>
+          <span data-i18n="lbl_stage_mode">وضع المرحلة</span>
+          <select id="inp-stage-mode">
+            <option value="preview">Preview (640x360 Draft)</option>
+            <option value="final_review">Final Review (1920x1080 24fps 720f)</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="cancel-create-modal" class="btn-outline" data-i18n="btn_cancel">إلغاء</button>
+          <button type="submit" class="btn-primary" data-i18n="btn_submit_create">إنشاء الإنتاج</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/ui/app.js"></script>
+</body>
+</html>
