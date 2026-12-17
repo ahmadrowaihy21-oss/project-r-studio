@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://row-gen-studio.local/schemas/agent-definition.schema.json",
+  "title": "ROW AI Production Agent Definition",
+  "type": "object",
+  "required": [
+    "agent_id",
+    "name_en",
+    "name_ar",
+    "version",
+    "specialty",
+    "allowed_tools",
+    "inputs_contract",
+    "outputs_contract",
+    "preferred_model_capabilities",
+    "resource_class",
+    "repeatable_test_id"
+  ],
+  "properties": {
+    "agent_id": { "type": "string", "minLength": 3 },
+    "name_en": { "type": "string", "minLength": 3 },
+    "name_ar": { "type": "string", "minLength": 3 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "specialty": { "type": "string", "minLength": 5 },
+    "allowed_tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "inputs_contract": { "type": "array", "items": { "type": "string" } },
+    "outputs_contract": { "type": "array", "items": { "type": "string" } },
+    "preferred_model_capabilities": { "type": "array", "items": { "type": "string" } },
+    "resource_class": { "type": "string", "enum": ["light", "medium", "heavy_gpu"] },
+    "repeatable_test_id": { "type": "string", "minLength": 3 }
+  }
+}

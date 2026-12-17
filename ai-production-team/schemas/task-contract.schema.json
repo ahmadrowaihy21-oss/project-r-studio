@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://row-gen-studio.local/schemas/task-contract.schema.json",
+  "title": "ROW AI Production Task Contract",
+  "type": "object",
+  "required": [
+    "project_id",
+    "shot_id",
+    "task_id",
+    "agent_id",
+    "dependencies",
+    "input_versions",
+    "settings",
+    "status",
+    "attempt",
+    "timestamps",
+    "outputs",
+    "checksums",
+    "evidence",
+    "error"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]{1,120}$"
+    },
+    "shot_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+    },
+    "agent_id": {
+      "type": "string",
+      "enum": [
+        "ai-director",
+        "ai-character-artist",
+        "ai-animation-engineer",
+        "ai-environment-artist",
+        "ai-cinematographer",
+        "ai-vfx-artist",
+        "ai-render-manager",
+        "ai-video-editor",
+        "ai-quality-inspector",
+        "ai-pipeline-engineer"
+      ]
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "input_versions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "settings": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "queued",
+        "running",
+        "paused",
+        "completed",
+        "failed",
+        "needs_review",
+        "approved",
+        "rejected",
+        "stopped",
+        "deferred"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "timestamps": {
+      "type": "object",
+      "required": ["created_at"],
+      "properties": {
+        "created_at": { "type": "string", "minLength": 10 },
+        "started_at": { "type": ["string", "null"] },
+        "updated_at": { "type": ["string", "null"] },
+        "completed_at": { "type": ["string", "null"] }
+      }
+    },
+    "outputs": {
+      "type": "object"
+    },
+    "checksums": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "path"],
+        "properties": {
+          "kind": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": ["string", "null"] },
+          "summary": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "error": {
+      "type": ["object", "null"],
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "retryable": { "type": "boolean" },
+        "at": { "type": "string" }
+      }
+    }
+  }
+}

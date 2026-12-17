@@ -5,3 +5,22 @@ node_modules/
 !.env.example
 live-*
 artifacts/
+
+# ROW GEN STUDIO AI Production Team local runtime & heavy outputs
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+ai-production-team/runtime/
+ai-production-team/outputs/
+ai-production-team/cache/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.pid
+*.log
+*.blend1
+*.safetensors
+*.ckpt
+*.bin
+

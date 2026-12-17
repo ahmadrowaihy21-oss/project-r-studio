@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://row-gen-studio.local/schemas/quality-report.schema.json",
+  "title": "ROW AI Quality Inspector Report",
+  "type": "object",
+  "required": [
+    "report_id",
+    "project_id",
+    "shot_id",
+    "automated_status",
+    "human_approval_status",
+    "frame_range",
+    "metrics",
+    "defects",
+    "repair_tickets",
+    "evidence",
+    "inspected_at"
+  ],
+  "properties": {
+    "report_id": { "type": "string" },
+    "project_id": { "type": "string" },
+    "shot_id": { "type": "string" },
+    "automated_status": { "type": "string", "enum": ["PASS", "FAIL", "INCONCLUSIVE"] },
+    "human_approval_status": { "type": "string", "enum": ["PENDING_OWNER_REVIEW", "APPROVED", "REJECTED"] },
+    "frame_range": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "metrics": { "type": "object" },
+    "defects": { "type": "array", "items": { "type": "object" } },
+    "repair_tickets": { "type": "array", "items": { "type": "object" } },
+    "evidence": { "type": "array", "items": { "type": "object" } },
+    "inspected_at": { "type": "string" }
+  }
+}
